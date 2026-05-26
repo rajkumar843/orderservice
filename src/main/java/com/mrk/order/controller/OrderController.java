@@ -14,8 +14,12 @@ import com.mrk.order.dto.OrderDTO;
 import com.mrk.order.dto.OrderDTOFromFrantEnd;
 import com.mrk.order.service.OrderService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 @RestController
 @RequestMapping("/orderapi")
+@Tag(name = "OrderMicroservice APIs", description = "OrderMicroservice Microservice APIs")
 public class OrderController {
 	
 	private static final Logger logger = LoggerFactory.getLogger(OrderController.class);
@@ -24,6 +28,7 @@ public class OrderController {
 	private OrderService orderService;
 	
 	@PostMapping("/saveorder")
+	@Operation(summary = "Save all order")
 	public ResponseEntity<OrderDTO> orderSave(@RequestBody OrderDTOFromFrantEnd orderFromFE){
 		logger.info("We are in ResponseEntity {}");
 		 OrderDTO save =orderService.saveOrderInDB(orderFromFE);
